@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.projectmanager_system.mapper.FileMapper">
+    <select id="findById" resultType="com.example.projectmanager_system.entity.File">
+        SELECT * FROM files WHERE id = #{id}
+    </select>
+
+    <select id="findByProjectId" resultType="com.example.projectmanager_system.entity.File">
+        SELECT * FROM files WHERE project_id = #{projectId}
+    </select>
+
+    <insert id="insert" parameterType="com.example.projectmanager_system.entity.File" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO files (
+            original_name,
+            stored_name,
+            file_path,
+            file_size,
+            file_type,
+            uploader_id,
+            project_id,
+            upload_time
+        ) VALUES (
+                     #{originalName},
+                     #{storedName},
+                     #{filePath},
+                     #{fileSize},
+                     #{fileType},
+                     #{uploaderId},
+                     #{projectId},
+                     #{uploadTime}
+                 )
+    </insert>
+
+    <delete id="deleteById">
+        DELETE FROM files WHERE id = #{id}
+    </delete>
+</mapper>

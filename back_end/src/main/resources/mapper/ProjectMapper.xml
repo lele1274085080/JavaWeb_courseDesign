@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.projectmanager_system.mapper.ProjectMapper">
+    <select id="findById" resultType="com.example.projectmanager_system.entity.Project">
+        SELECT * FROM projects WHERE id = #{id}
+    </select>
+
+    <select id="findByCreatorId" resultType="com.example.projectmanager_system.entity.Project">
+        SELECT * FROM projects WHERE creator_id = #{creatorId}
+    </select>
+
+    <select id="findAll" resultType="com.example.projectmanager_system.entity.Project">
+        SELECT * FROM projects LIMIT #{offset}, #{limit}
+    </select>
+
+    <select id="getTotalCount" resultType="int">
+        SELECT COUNT(*) FROM projects
+    </select>
+
+    <select id="findByTeamId" resultType="com.example.projectmanager_system.entity.Project">
+        SELECT p.*
+        FROM projects p
+                 JOIN project_teams pt ON p.id = pt.project_id
+        WHERE pt.team_id = #{teamId}
+    </select>
+
+
+    <insert id="insert" parameterType="com.example.projectmanager_system.entity.Project" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO projects (name, description, start_date, end_date, status, priority,creator_id, create_time, update_time)
+        VALUES (#{name}, #{description}, #{startDate}, #{endDate}, #{status}, #{priority},#{creatorId}, #{createTime}, #{updateTime})
+    </insert>
+
+    <update id="update" parameterType="com.example.projectmanager_system.entity.Project">
+        UPDATE projects SET
+                            name = #{name},
+                            description = #{description},
+                            start_date = #{startDate},
+                            end_date = #{endDate},
+                            status = #{status},
+                            priority = #{priority},
+                            update_time = #{updateTime}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM projects WHERE id = #{id}
+    </delete>
+</mapper>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.projectmanager_system.mapper.TaskMapper">
+    <select id="findById" resultType="com.example.projectmanager_system.entity.Task">
+        SELECT * FROM tasks WHERE id = #{id}
+    </select>
+
+    <select id="findByProjectId" resultType="com.example.projectmanager_system.entity.Task">
+        SELECT * FROM tasks WHERE project_id = #{projectId}
+    </select>
+
+    <select id="findByAssigneeId" resultType="com.example.projectmanager_system.entity.Task">
+        SELECT * FROM tasks WHERE assignee_id = #{assigneeId}
+    </select>
+
+    <select id="findAll" resultType="com.example.projectmanager_system.entity.Task">
+        SELECT * FROM tasks LIMIT #{offset}, #{limit}
+    </select>
+
+    <select id="getTotalCount" resultType="int">
+        SELECT COUNT(*) FROM tasks
+    </select>
+
+    <insert id="insert" parameterType="com.example.projectmanager_system.entity.Task" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO tasks (title, description, status, priority, start_date, due_date, project_id, assignee_id, create_time, update_time)
+        VALUES (#{title}, #{description}, #{status}, #{priority}, #{startDate}, #{dueDate}, #{projectId}, #{assigneeId}, #{createTime}, #{updateTime})
+    </insert>
+
+    <update id="update" parameterType="com.example.projectmanager_system.entity.Task">
+        UPDATE tasks SET
+                         title = #{title},
+                         description = #{description},
+                         status = #{status},
+                         priority = #{priority},
+                         start_date = #{startDate},
+                         due_date = #{dueDate},
+                         assignee_id = #{assigneeId},
+                         update_time = #{updateTime}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM tasks WHERE id = #{id}
+    </delete>
+</mapper>
